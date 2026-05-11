@@ -1,0 +1,35 @@
+spring:
+    application:
+        name: bus_ticket_java_application
+    #        thymeleaf
+    thymeleaf:
+        cache: false
+        prefix: classpath:/templates/
+        suffix: .html
+    #        datasoure
+    datasource:
+        url: jdbc:mysql://localhost:3306/bus_tiket_db?createDatabaseIfNotExist=true
+        username: root
+        password: 123456
+    #    jpa
+    jpa:
+        hibernate:
+            ddl-auto: update
+            naming:
+
+                implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+                physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+
+        properties:
+            hibernate:
+                show_sql: true
+                format_sql: true
+                dialect: org.hibernate.dialect.MySQLDialect
+
+momo:
+    endpoint: https://test-payment.momo.vn/v2/gateway/api/create
+    partner-code: MOMO
+    access-key: F8BBA842ECF85
+    secret-key: K951B6PE1waDMi640xX08PD3vg6EkVlz
+    redirect-url: http://localhost:8080/passenger/payment/momo/return
+    ipn-url: https://your-ngrok-domain.ngrok-free.app/passenger/payment/momo/ipn
